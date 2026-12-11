@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MrPet | Consultorio, Spa y Pet Shop</title>
+  <meta name="description"
+    content="MrPet: consultorio veterinario, spa, hospedaje, guardería y pet shop. Agenda por WhatsApp. Porque ellos también son familia.">
+  <meta name="theme-color" content="#FFD200">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* =========================================
+       VARIABLES Y RESET (Estilo más limpio y ligero)
+       ========================================= */
+    :root {
+      --mr-yellow: #FFD200;
+      --mr-yellow-light: #FFF7D6;
+      --mr-dark: #2D2D2D; /* Gris oscuro elegante en vez de negro puro */
+      --mr-gray-text: #666666;
+      --mr-white: #FFFFFF;
+      --mr-bg: #FAFAFA;
+      --mr-font: 'Nunito', sans-serif;
+      --mr-title: 'Fredoka', sans-serif;
+      --mr-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Sombra suave */
+    }
+
+    body {
+      background-color: var(--mr-bg);
+      color: var(--mr-dark);
+      font-family: var(--mr-font);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--mr-title);
+      font-weight: 700;
+      margin-top: 0;
+      color: var(--mr-dark);
+    }
+
+    /* =========================================
+       HUELLITAS FLOTANTES (Muy sutiles)
+       ========================================= */
+    .bg-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .paw-float {
+      position: absolute;
+      opacity: 0.04;
+      animation: floatPaw 25s infinite ease-in-out alternate;
+      color: var(--mr-dark);
+    }
+
+    .paw-float svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+      display: block;
+    }
+
+    .paw-1 { width: 150px; height: 150px; top: 10%; left: -50px; animation-duration: 20s; transform: rotate(15deg); }
+    .paw-2 { width: 100px; height: 100px; top: 40%; right: 5%; animation-duration: 25s; animation-delay: -5s; }
+    .paw-3 { width: 80px; height: 80px; bottom: 20%; left: 10%; animation-duration: 18s; animation-delay: -2s; }
+    .paw-4 { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-duration: 30s; animation-delay: -10s; }
+
+    @keyframes floatPaw {
+      0%   { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-30px) rotate(15deg); }
+    }
+
+    /* Asegurar que el contenido esté sobre el fondo */
+    main, header, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================
+       HEADER (Limpio, sin bordes gruesos)
+       ========================================= */
+    .top {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top .wrap.bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--mr-dark);
+      font-family: var(--mr-title);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    nav#menu a {
+      color: var(--mr-gray-text);
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav#menu a:hover {
+      color: var(--mr-dark);
+    }
+
+    /* Botones Generales */
+    .btn {
+      background: var(--mr-yellow);
+      color: var(--mr-dark);
+      padding: 12px 24px;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: var(--mr-font);
+      box-shadow: 0 4px 15px rgba(255, 210, 0, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 210, 0, 0.6);
+    }
+    
+    .btn.ghost {
+      background: transparent;
+      color: var(--mr-dark);
+      border: 2px solid #E0E0E0;
+      box-shadow: none;
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--mr-yellow);
+      background: var(--mr-yellow-light);
+    }
+
+    .btn.sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      box-shadow: none;
+    }
+
+    /* =========================================
+       HERO SECTION (Fondo blanco, tarjeta suave)
+       ========================================= */
+    .hero-custom {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: var(--mr-white);
+      border-radius: 30px;
+      padding: 60px 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      box-shadow: var(--mr-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Toque de color amarillo sutil en la tarjeta */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      background: var(--mr-yellow-light);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%, 20% 0);
+      z-index: 1;
+    }
+
+    .hero-text {
+      flex: 1;
+      z-index: 2;
+    }
+
+    .hero-text .tag {
+      background: var(--mr-yellow);
+      color: var(--mr-dark);
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--mr-yellow);
+      /* Un subrayado sutil en lugar de caja blanca */
+      border-bottom: 4px solid var(--mr-yellow);
+    }
+
+    .hero-text .lead {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--mr-gray-text);
+      margin-bottom: 30px;
+      max-width: 500px;
+    }
+
+    .hero-photo {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      display: block;
+    }
+
+    /* =========================================
+       RESERVA RÁPIDA (Ya no es un bloque negro)
+       ========================================= */
+    .quick-banner {
+      background: var(--mr-white);
+      padding: 30px 0;
+      margin: 40px auto;
+      max-width: 1000px;
+      border-radius: 20px;
+      box-shadow: var(--mr-shadow);
+      border-top: 4px solid var(--mr-yellow);
+    }
+
+    .quick-banner form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .quick-banner label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--mr-dark);
+    }
+
+    .quick-banner select, .quick-banner input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #E0E0E0;
+      font-family: var(--mr-font);
+      font-size: 1rem;
+      min-width: 200px;
+      background: var(--mr-bg);
+      transition: border-color 0.3s;
+    }
+
+    .quick-banner select:focus, .quick-banner input:focus {
+      outline: none;
+      border-color: var(--mr-yellow);
+    }
+
+    /* =========================================
+       SERVICIOS (Tarjetas limpias y flotantes)
+       ========================================= */
+    .services-section {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .services-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-item {
+      background: var(--mr-white);
+      border-radius: 20px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+      border: 1px solid transparent;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      border-color: var(--mr-yellow);
+    }
+
+    .service-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .service-item .icon {
+      font-size: 1.8rem;
+      background: var(--mr-yellow-light);
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .service-item p {
+      font-size: 0.95rem;
+      color: var(--mr-gray-text);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .service-item .price-tag {
+      color: var(--mr-dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    /* =========================================
+       CARRUSEL (Elegante, sin bordes negros)
+       ========================================= */
+    .carousel-section {
+      background: var(--mr-white);
+      padding: 60px 0;
+      margin: 80px 0;
+      overflow: hidden;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.02);
+    }
+
+    .carousel-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      padding: 10px 0;
+      width: max-content;
+      animation: scrollInfinite 35s linear infinite;
+    }
+
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollInfinite {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .carousel-item {
+      width: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 15px;
+      left: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--mr-dark);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================
+       ANTES Y DESPUÉS
+       ========================================= */
+    .ba-section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .ba-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .ba-section .sub {
+      font-weight: 600;
+      color: var(--mr-gray-text);
+      margin-bottom: 40px;
+    }
+
+    .ba-container {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--mr-shadow);
+      border: 8px solid var(--mr-white); /* Marco blanco en vez de negro */
+    }
+
+    .ba-container img {
+      width: 100%;
+      display: block;
+    }
+
+    /* =========================================
+       CONTACTO (Limpio y espacioso)
+       ========================================= */
+    .contact-section {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info {
+      padding: 40px;
+      background: var(--mr-white);
+      border-radius: 20px;
+      box-shadow: var(--mr-shadow);
+    }
+
+    .contact-info h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .contact-info ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 30px;
+    }
+
+    .contact-info li {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-info li strong {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--mr-gray-text);
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+
+    .contact-map {
+      background: var(--mr-yellow);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      box-shadow: var(--mr-shadow);
+    }
+
+    .contact-map h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    /* =========================================
+       FOOTER (Oscuro pero suave)
+       ========================================= */
+    .footer-custom {
+      background: #222222; /* Gris muy oscuro, no negro puro */
+      color: var(--mr-white);
+      padding: 60px 20px 30px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-grid h3 {
+      color: var(--mr-yellow);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .footer-grid a {
+      color: #CCCCCC;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+
+    .footer-grid a:hover {
+      color: var(--mr-yellow);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      font-size: 0.9rem;
+      color: #888888;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-card {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+      .hero-card::before {
+        display: none; /* Quitar el efecto de clip-path en móvil */
+      }
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .contact-section {
+        grid-template-columns: 1fr;
+      }
+      nav#menu {
+        display: none; 
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HUELLITAS FLOTANTES (Muy sutiles) -->
+  <div class="bg-elements" aria-hidden="true">
+    <div class="paw-float paw-1"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="22" ry="18" /><ellipse cx="24" cy="45" rx="9" ry="12" /><ellipse cx="40" cy="30" rx="9" ry="12" /><ellipse cx="60" cy="30" rx="9" ry="12" /><ellipse cx="76" cy="45" rx="9" ry="12" /></svg></div>
+    <div class="paw-float paw-2"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="22" ry="18" /><ellipse cx="24" cy="45" rx="9" ry="12" /><ellipse cx="40" cy="30" rx="9" ry="12" /><ellipse cx="60" cy="30" rx="9" ry="12" /><ellipse cx="76" cy="45" rx="9" ry="12" /></svg></div>
+    <div class="paw-float paw-3"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="22" ry="18" /><ellipse cx="24" cy="45" rx="9" ry="12" /><ellipse cx="40" cy="30" rx="9" ry="12" /><ellipse cx="60" cy="30" rx="9" ry="12" /><ellipse cx="76" cy="45" rx="9" ry="12" /></svg></div>
+    <div class="paw-float paw-4"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="22" ry="18" /><ellipse cx="24" cy="45" rx="9" ry="12" /><ellipse cx="40" cy="30" rx="9" ry="12" /><ellipse cx="60" cy="30" rx="9" ry="12" /><ellipse cx="76" cy="45" rx="9" ry="12" /></svg></div>
+  </div>
+
+  <a class="skip" href="#contenido" style="position:absolute; left:-9999px;">Saltar al contenido</a>
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio">
+        <img src="assets/img/logo-placeholder-mrpet.png" width="40" height="40" alt="Logo MrPet" style="border-radius: 8px;">
+        <span>mr. Pet</span>
+      </a>
+      <nav id="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#antes-despues">Antes y Después</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn sm" href="reservar.html" style="margin-left: 20px;">Agendar Cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    
+    <!-- HERO (Limpio y con acento amarillo suave) -->
+    <section id="inicio" class="hero-custom">
+      <div class="hero-card">
+        <div class="hero-text">
+          <p class="tag">Consultorio | Spa | Pet Shop</p>
+          <h1>Cuidado integral para tus <em>mascotas.</em></h1>
+          <p class="lead">Atención veterinaria, peluquería, guardería, hospedaje y pet shop para perros y gatos. Porque ellos también son familia.</p>
+          <div class="cta">
+            <a class="btn" href="reservar.html">Agendar cita</a>
+            <a class="btn ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/img/hero-mrpet.png" alt="Perro y gato felices en MrPet">
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA RÁPIDA (Tarjeta blanca con borde superior amarillo) -->
+    <section class="quick-banner">
+      <form action="reservar.html" method="get">
+        <label><span>Servicio</span>
+          <select name="servicio">
+            <option>Atención veterinaria</option>
+            <option>Peluquería canina</option>
+            <option>Peluquería felina</option>
+            <option>Hospedaje</option>
+            <option>Guardería</option>
+            <option>Solo consultar productos</option>
+          </select>
+        </label>
+        <label><span>Mascota</span>
+          <select name="especie">
+            <option>Perro</option>
+            <option>Gato</option>
+          </select>
+        </label>
+        <label><span>Fecha</span>
+          <input type="date" name="fecha">
+        </label>
+        <button class="btn" type="submit">Continuar</button>
+      </form>
+    </section>
+
+    <!-- SERVICIOS (Tarjetas con sombras suaves) -->
+    <section id="servicios" class="services-section">
+      <h2>Nuestros Servicios</h2>
+      <div class="services-grid">
+        
+        <div class="service-item">
+          <h3><span class="icon">✂️</span> Spa Canino</h3>
+          <span class="price-tag">Desde $12</span>
+          <p>Baño, corte según raza, cepillado, limpieza de oídos y corte de uñas. Envíanos una foto y cotiza con nosotros.</p>
+          <a class="btn sm" href="reservar.html?servicio=Peluquer%C3%ADa%20canina">Reservar</a>
+        </div>
+
+        <div class="service-item">
+          <h3><span class="icon">🐈</span> Spa Felino</h3>
+          <span class="price-tag">Desde $18</span>
+          <p>Cuidado del pelaje de tu gato con paciencia y trato tranquilo, especializado para su comodidad.</p>
+          <a class="btn sm" href="reservar.html?servicio=Peluquer%C3%ADa%20felina">Reservar</a>
+        </div>
+
+        <div class="service-item">
+          <h3><span class="icon">🏠</span> Hospedaje</h3>
+          <span class="price-tag">Desde $10 / día</span>
+          <p>Espacios separados para perros y gatos. Reserva con anticipación en temporadas altas.</p>
+          <a class="btn sm" href="reservar.html?servicio=Hospedaje">Reservar</a>
+        </div>
+
+        <div class="service-item">
+          <h3><span class="icon">🎾</span> Guardería</h3>
+          <span class="price-tag">Desde $6</span>
+          <p>Cuidado durante el día, con juego y compañía mientras tú trabajas o realizas tus diligencias.</p>
+          <a class="btn sm" href="reservar.html?servicio=Guarder%C3%ADa">Reservar</a>
+        </div>
+
+        <div class="service-item">
+          <h3><span class="icon">🩺</span> Veterinaria</h3>
+          <span class="price-tag">Consultar</span>
+          <p>Consultas, vacunación, desparasitación y esterilización con profesionales capacitados.</p>
+          <a class="btn sm" href="reservar.html?servicio=Atenci%C3%B3n%20veterinaria">Reservar</a>
+        </div>
+
+        <div class="service-item">
+          <h3><span class="icon">🛍️</span> Pet Shop</h3>
+          <span class="price-tag">Ver catálogo</span>
+          <p>Alimento, higiene y accesorios para el día a día de tu mascota. Pregunta por disponibilidad.</p>
+          <a class="btn sm" href="reservar.html?servicio=Solo%20consultar%20productos">Consultar</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CARRUSEL (Sin marco negro, sombras suaves) -->
+    <section class="carousel-section">
+      <h2>Nuestros Momentos</h2>
+      <div class="carousel-track">
+        <div class="carousel-item"><img src="assets/img/peluqueria-caninamrpet.png" alt="Corte"><span class="carousel-caption">Spa con amor</span></div>
+        <div class="carousel-item"><img src="assets/img/hospedaje-mrpet.png" alt="Hospedaje"><span class="carousel-caption">Hospedaje seguro</span></div>
+        <div class="carousel-item"><img src="assets/img/guarderia-mrpet.png" alt="Guardería"><span class="carousel-caption">Diversión asegurada</span></div>
+        <div class="carousel-item"><img src="assets/img/veterinaria-mrpet.png" alt="Veterinaria"><span class="carousel-caption">Salud y bienestar</span></div>
+        <div class="carousel-item"><img src="assets/img/petshop-mrpet.png" alt="Pet Shop"><span class="carousel-caption">Todo para tu mascota</span></div>
+        
+        <div class="carousel-item"><img src="assets/img/peluqueria-caninamrpet.png" alt="Corte"><span class="carousel-caption">Spa con amor</span></div>
+        <div class="carousel-item"><img src="assets/img/hospedaje-mrpet.png" alt="Hospedaje"><span class="carousel-caption">Hospedaje seguro</span></div>
+        <div class="carousel-item"><img src="assets/img/guarderia-mrpet.png" alt="Guardería"><span class="carousel-caption">Diversión asegurada</span></div>
+        <div class="carousel-item"><img src="assets/img/veterinaria-mrpet.png" alt="Veterinaria"><span class="carousel-caption">Salud y bienestar</span></div>
+        <div class="carousel-item"><img src="assets/img/petshop-mrpet.png" alt="Pet Shop"><span class="carousel-caption">Todo para tu mascota</span></div>
+      </div>
+    </section>
+
+    <!-- ANTES Y DESPUÉS -->
+    <section id="antes-despues" class="ba-section">
+      <h2>Antes y Después</h2>
+      <p class="sub">Desliza para ver la transformación real de nuestras mascotas.</p>
+      <div class="ba-container">
+        <div class="ba" style="--pos:50%; position: relative; width: 100%;">
+          <img src="assets/img/despues-mrpet.png" alt="Después">
+          <img class="before" src="assets/img/antes-mrpet.png" alt="Antes" style="position:absolute; top:0; left:0; clip-path: polygon(0 0, var(--pos) 0, var(--pos) 100%, 0 100%);">
+          <input type="range" min="0" max="100" value="50" style="position:absolute; bottom:20px; left:10%; width:80%;" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-section">
+      <div class="contact-info">
+        <h2>Visítanos</h2>
+        <ul>
+          <li>
+            <strong>Dirección</strong>
+            TU_DIRECCION, TU_CIUDAD
+          </li>
+          <li>
+            <strong>Horario</strong>
+            Lun - Sáb: 09:00 - 18:00
+          </li>
+          <li>
+            <strong>Teléfono</strong>
+            <a href="tel:+593XXXXXXXXX" style="color: var(--mr-dark); font-weight: 700; text-decoration: none;">+593 XX XXX XXXX</a>
+          </li>
+          <li>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/593XXXXXXXXX" style="color: var(--mr-dark); font-weight: 700; text-decoration: none;">+593 XX XXX XXXX</a>
+          </li>
+        </ul>
+        <a class="btn" href="https://maps.app.goo.gl/TU_ENLACE" target="_blank">Abrir en Google Maps</a>
+      </div>
+      <div class="contact-map">
+        <div>
+          <h3>¡Ven a conocernos!</h3>
+          <p style="font-weight: 600; margin-bottom: 20px; font-size: 1.1rem;">Tu mascota merece lo mejor.</p>
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto;">
+             <ellipse cx="50" cy="70" rx="22" ry="18" fill="#2D2D2D"/>
+             <ellipse cx="24" cy="45" rx="9" ry="12" fill="#2D2D2D"/>
+             <ellipse cx="40" cy="30" rx="9" ry="12" fill="#2D2D2D"/>
+             <ellipse cx="60" cy="30" rx="9" ry="12" fill="#2D2D2D"/>
+             <ellipse cx="76" cy="45" rx="9" ry="12" fill="#2D2D2D"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-custom">
+    <div class="footer-grid">
+      <div>
+        <h3>MrPet</h3>
+        <p style="color: #AAAAAA; line-height: 1.6;">Centro integral de cuidado para mascotas. Cuidamos de tus perros y gatos con amor y profesionalismo.</p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <a href="#servicios">Atención veterinaria</a>
+        <a href="#servicios">Peluquería canina</a>
+        <a href="#servicios">Peluquería felina</a>
+        <a href="#servicios">Hospedaje</a>
+        <a href="#servicios">Guardería</a>
+      </div>
+      <div>
+        <h3>Conócenos</h3>
+        <a href="#inicio">Inicio</a>
+        <a href="#antes-despues">Antes y después</a>
+        <a href="reservar.html">Agendar una cita</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p style="color: #AAAAAA; margin-bottom: 10px;">TU_DIRECCION<br>TU_CIUDAD</p>
+        <a href="tel:+593XXXXXXXXX">+593 XX XXX XXXX</a>
+        <a href="https://wa.me/593XXXXXXXXX">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="yr">2026</span> MrPet. Todos los derechos reservados. Porque ellos también son familia. 🐾</p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a class="fab" data-wa="Hola MrPet, tengo una consulta." href="https://wa.me/593XXXXXXXXX"
+    aria-label="Escríbenos por WhatsApp" 
+    style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; padding: 15px 20px; border-radius: 50px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 999;">
+    WhatsApp
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

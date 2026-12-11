@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Reservar | Derma Pet</title>
+
+<meta name="description" content="Reserva peluquería, hospedaje, guardería o atención veterinaria en Derma Pet, Cuenca. Completa los datos y envía tu solicitud por WhatsApp.">
+
+<meta name="theme-color" content="#F26A1B">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+
+<link rel="stylesheet" href="styles.css">
+
+<!-- ESTILOS DEL FOOTER -->
+<style>
+.footer {
+    background: #3B2314;
+    color: #fff;
+    padding: 60px 0 22px;
+    border-top: 4px solid #F26A1B;
+    width: 100%;
+}
+
+.footer .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    align-items: start;
+}
+
+/* LOGO */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.footer-logo-img {
+    display: block;
+    width: 190px;
+    height: 75px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* DESCRIPCIÓN */
+
+.footer-brand p {
+    color: #F4E5D8;
+    font-size: .95rem;
+    line-height: 1.8;
+    max-width: 310px;
+    margin: 0 0 20px;
+}
+
+/* REDES SOCIALES */
+
+.footer-social {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.footer-social a:hover {
+    background: #F26A1B;
+    transform: translateY(-4px);
+}
+
+.footer-social img {
+    display: block;
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* COLUMNAS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-column h3 {
+    color: #FFC08F;
+    font-family: Nunito, sans-serif;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    margin: 0 0 8px;
+}
+
+.footer-column a {
+    color: #F4E5D8;
+    font-size: .93rem;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer-column a:hover {
+    color: #FFC08F;
+}
+
+.footer-column p {
+    color: #F4E5D8;
+    font-size: .93rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* PARTE INFERIOR */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #EAD8C9;
+    font-size: .85rem;
+    margin: 0;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+    .footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-logo-img {
+        width: 170px;
+        height: 70px;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ================= HEADER ================= -->
+
+<header class="top">
+
+    <div class="wrap bar">
+
+        <a class="brand" href="index.html" aria-label="Derma Pet, inicio">
+
+            <img
+                src="assets/img/logo-placeholder.png"
+                width="48"
+                height="48"
+                alt="Logo de Derma Pet"
+            >
+
+            <span>Derma Pet</span>
+
+        </a>
+
+        <button
+            class="burger"
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label="Abrir menú"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="menu" aria-label="Principal">
+
+            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#como">Cómo funciona</a>
+            <a href="index.html#productos">Productos</a>
+            <a href="index.html#antes-despues">Antes y después</a>
+            <a href="index.html#nosotros">Nosotros</a>
+            <a href="index.html#preguntas">Preguntas</a>
+            <a class="navc" href="index.html#contacto">Contacto</a>
+
+            <a class="btn sm" href="reservar.html">Agendar cita</a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- ================= FORMULARIO DE RESERVA ================= -->
+
+<main id="contenido" class="sec">
+
+<div class="wrap narrow">
+
+    <h1 class="h1s">Reserva tu cita</h1>
+
+    <p class="sub">
+        Completa los datos y se abrirá WhatsApp con tu solicitud lista
+        para enviar. La reserva no queda confirmada hasta que te respondamos.
+    </p>
+
+    <form id="form" novalidate>
+
+        <!-- SERVICIO -->
+
+        <fieldset>
+
+            <legend>1. ¿Qué necesitas?</legend>
+
+            <label>
+                <span>Servicio *</span>
+
+                <select name="service" data-req>
+
+                    <option value="">Elige un servicio</option>
+
+                    <option>Peluquería canina</option>
+                    <option>Peluquería felina</option>
+                    <option>Hospedaje</option>
+                    <option>Guardería</option>
+                    <option>Atención veterinaria</option>
+                    <option>Vacunación</option>
+                    <option>Desparasitación</option>
+                    <option>Esterilización</option>
+                    <option>Solo consultar productos</option>
+
+                </select>
+            </label>
+
+            <p class="hint" id="hint">
+                Elige un servicio para ver los datos que necesitamos.
+            </p>
+
+        </fieldset>
+
+        <!-- FECHA Y HORA -->
+
+        <fieldset data-show="pelu hosp guard vet">
+
+            <legend>2. Fecha y hora</legend>
+
+            <div class="row">
+
+                <label>
+                    <span id="dLbl">Fecha preferida *</span>
+                    <input type="date" name="date" data-req>
+                </label>
+
+                <label>
+                    <span id="tLbl">Hora preferida *</span>
+
+                    <select name="time" data-req disabled>
+                        <option value="">Primero elige la fecha</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <label data-show="hosp">
+
+                <span>Fecha de salida *</span>
+                <input type="date" name="end" data-req>
+
+            </label>
+
+            <label data-show="guard">
+
+                <span>Duración *</span>
+
+                <select name="dur" data-req>
+                    <option value="">Elige</option>
+                    <option>4 horas</option>
+                    <option>8 horas</option>
+                </select>
+
+            </label>
+
+            <label class="chk">
+
+                <input type="checkbox" name="dom">
+                <span>Necesito recogida y entrega a domicilio</span>
+
+            </label>
+
+            <p class="hint">
+                Gratis dentro del casco urbano de Cuenca.
+                Fuera de esa zona puede tener un costo adicional.
+            </p>
+
+            <label id="addr" hidden>
+
+                <span>Dirección o ubicación *</span>
+
+                <textarea
+                    name="addr"
+                    rows="2"
+                    data-req
+                    placeholder="Barrio, calle, referencia o enlace de Google Maps"
+                ></textarea>
+
+            </label>
+
+        </fieldset>
+
+        <!-- MASCOTA -->
+
+        <fieldset data-show="pelu hosp guard vet">
+
+            <legend>3. Tu mascota</legend>
+
+            <div class="row">
+
+                <label>
+                    <span>Nombre *</span>
+                    <input name="pet" data-req>
+                </label>
+
+                <label>
+                    <span>Especie *</span>
+
+                    <select name="species" data-req>
+                        <option value="">Elige</option>
+                        <option>Perro</option>
+                        <option>Gato</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="row">
+
+                <label>
+                    <span>Edad *</span>
+                    <input name="age" data-req placeholder="Ej.: 3 años o 6 meses">
+                </label>
+
+                <label>
+                    <span>Raza</span>
+                    <input name="breed" placeholder="Si no sabes, escribe «mestizo»">
+                </label>
+
+            </div>
+
+            <div class="row">
+
+                <label>
+                    <span>¿Está esterilizado/a? *</span>
+
+                    <select name="neut" data-req>
+                        <option value="">Elige</option>
+                        <option>Sí</option>
+                        <option>No</option>
+                        <option>No sé</option>
+                    </select>
+                </label>
+
+                <label data-show="pelu hosp guard">
+
+                    <span>Tamaño *</span>
+
+                    <select name="size" data-req>
+                        <option value="">Elige</option>
+                        <option>Pequeño</option>
+                        <option>Mediano</option>
+                        <option>Grande</option>
+                    </select>
+
+                </label>
+
+            </div>
+
+            <label data-show="hosp guard">
+
+                <span>¿Tiene vacunas y desparasitación al día? *</span>
+
+                <select name="vax" data-req>
+                    <option value="">Elige</option>
+                    <option>Sí</option>
+                    <option>No</option>
+                    <option>No sé</option>
+                </select>
+
+            </label>
+
+            <label>
+
+                <span>Salud o comportamiento (opcional)</span>
+
+                <textarea
+                    name="health"
+                    rows="2"
+                    placeholder="Alergias, medicación, miedos, si muerde…"
+                ></textarea>
+
+            </label>
+
+        </fieldset>
+
+        <!-- PRODUCTOS -->
+
+        <fieldset>
+
+            <legend>Productos (opcional)</legend>
+
+            <p class="hint">
+                Marca lo que te interesa y te confirmamos disponibilidad y precio.
+            </p>
+
+            <div class="chips">
+
+                <label>
+                    <input type="checkbox" name="prod" value="Alimentos">
+                    <span>Alimentos</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="prod" value="Snacks">
+                    <span>Snacks</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="prod" value="Antiparasitarios">
+                    <span>Antiparasitarios</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="prod" value="Suplementos">
+                    <span>Suplementos</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="prod" value="Higiene">
+                    <span>Higiene</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="prod" value="Accesorios">
+                    <span>Accesorios</span>
+                </label>
+
+            </div>
+
+            <label>
+
+                <span>Detalle del producto</span>
+
+                <textarea
+                    name="pdetail"
+                    rows="2"
+                    placeholder="Marca, presentación, para perro o gato…"
+                ></textarea>
+
+            </label>
+
+        </fieldset>
+
+        <!-- DATOS DEL PROPIETARIO -->
+
+        <fieldset>
+
+            <legend>Tus datos</legend>
+
+            <div class="row">
+
+                <label>
+                    <span>Nombre del propietario *</span>
+                    <input name="owner" data-req autocomplete="name">
+                </label>
+
+                <label>
+                    <span>Teléfono (opcional)</span>
+                    <input name="phone" type="tel" autocomplete="tel">
+                </label>
+
+            </div>
+
+            <label>
+
+                <span>Información adicional</span>
+                <textarea name="notes" rows="2"></textarea>
+
+            </label>
+
+        </fieldset>
+
+        <p class="err" id="err" role="alert"></p>
+
+        <button class="btn" type="submit">
+            Reservar por WhatsApp
+        </button>
+
+        <p class="note">
+            No guardamos tus datos: solo se arma el mensaje en tu WhatsApp.
+        </p>
+
+    </form>
+
+</div>
+
+</main>
+
+<!-- ================= FOOTER DERMA PET ================= -->
+
+<footer class="footer" id="footer">
+
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+            <!-- MARCA -->
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+
+                    <img
+                        src="assets/img/logo-placeholder.png"
+                        alt="Derma Pet - Centro de cuidado para mascotas"
+                        class="footer-logo-img"
+                    >
+
+                </a>
+
+                <p>
+                    Centro integral de cuidado para mascotas en Cuenca, Ecuador.
+                    Cuidamos de tus perros y gatos con amor, dedicación
+                    y profesionalismo.
+                </p>
+
+                <div class="footer-social">
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Facebook">
+
+                        <img
+                            src="https://cdn.simpleicons.org/facebook/FFFFFF"
+                            alt="Facebook"
+                        >
+
+                    </a>
+
+                    <a href="https://www.instagram.com/vet_derma_pet/"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Instagram">
+
+                        <img
+                            src="https://cdn.simpleicons.org/instagram/FFFFFF"
+                            alt="Instagram"
+                        >
+
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="TikTok">
+
+                        <img
+                            src="https://cdn.simpleicons.org/tiktok/FFFFFF"
+                            alt="TikTok"
+                        >
+
+                    </a>
+
+                    <a href="https://wa.me/593963047424"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="WhatsApp">
+
+                        <img
+                            src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+                            alt="WhatsApp"
+                        >
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICIOS -->
+
+            <div class="footer-column">
+
+                <h3>SERVICIOS</h3>
+
+                <a href="index.html#servicios">Atención veterinaria</a>
+                <a href="index.html#servicios">Peluquería canina</a>
+                <a href="index.html#servicios">Peluquería felina</a>
+                <a href="index.html#servicios">Hospedaje</a>
+                <a href="index.html#servicios">Guardería</a>
+                <a href="index.html#productos">Pet Shop</a>
+
+            </div>
+
+            <!-- INFORMACIÓN -->
+
+            <div class="footer-column">
+
+                <h3>CONÓCENOS</h3>
+
+                <a href="index.html#nosotros">Sobre nosotros</a>
+                <a href="index.html#como">Cómo funciona</a>
+                <a href="index.html#antes-despues">Antes y después</a>
+                <a href="index.html#preguntas">Preguntas frecuentes</a>
+                <a href="reservar.html">Agendar una cita</a>
+
+            </div>
+
+            <!-- CONTACTO -->
+
+            <div class="footer-column footer-contact">
+
+                <h3>CONTACTO</h3>
+
+                <p>
+                    Mariscal Sucre y Miguel Vélez,
+                    Cuenca, Ecuador.
+                </p>
+
+                <a href="tel:+593979111518">
+                    +593 97 911 1518
+                </a>
+
+                <a href="https://wa.me/593963047424"
+                   target="_blank"
+                   rel="noopener">
+                    WhatsApp: +593 96 304 7424
+                </a>
+
+                <p><strong>Horario de atención</strong></p>
+
+                <p>
+                    Lunes a sábado
+                    <br>
+                    09:00 a 13:00
+                    <br>
+                    14:00 a 18:00
+                </p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Mariscal+Sucre+y+Miguel+Velez+Cuenca+Ecuador"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Cómo llegar →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DERECHOS RESERVADOS -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="yr">2026</span>
+                Derma Pet · Cuenca, Ecuador.
+                Todos los derechos reservados.
+            </p>
+
+            <p>
+                Porque ellos también son familia. 🐾
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+
+<a
+    class="fab"
+    data-wa="Hola Derma Pet, tengo una consulta."
+    href="https://wa.me/593963047424"
+    aria-label="Escríbenos por WhatsApp"
+>
+    WhatsApp
+</a>
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="script.js" defer></script>
+<script src="reservar.js" defer></script>
+
+</body>
+</html>
